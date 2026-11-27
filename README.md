@@ -115,8 +115,3 @@ juntos** (Javadoc de contrato nos arquivos `.java`, correção do `Main` da `Aul
 diagramas) é o `a48a414`, que tocou **28 arquivos**
 (conferir com `git show --stat a48a414`).
 
-## 8. Declaração de uso de ferramentas
-
-A documentação desta entrega final (README, ADRs, diagramas e Javadoc) foi redigida com o auxílio do
-assistente de IA Claude, da Anthropic, a partir da leitura do código do repositório, e revisada pelo autor,
-que responde pelo conteúdo. Os comandos de execução foram executados e conferidos contra as saídas versionadas.
