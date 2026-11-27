@@ -1,0 +1,12 @@
+# Arquivos gerados pela compilação
+bin/
+out/
+target/
+*.class
+
+# IDEs e sistema operacional
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db

@@ -1,54 +1,54 @@
 package siga;
 
 /**
- * Ponto de entrada do SIGA (código INICIAL).
+ * Ponto de entrada do SIGA na Aula 1: demonstra o encapsulamento validado e a herança.
  *
- * Esta classe demonstra os problemas do código atual, que servirão de
- * ponto de partida para a atividade prática da Aula 1.
+ * <p>As médias -5 e 15 são rejeitadas pelos setters de {@link Aluno}; o valor anterior
+ * é mantido e uma mensagem é escrita na saída padrão.</p>
  */
 public class Main {
 
     public static void main(String[] args) {
         System.out.println("=== SIGA - Sistema de Gestão Acadêmica Simplificado ===");
-        System.out.println("Versão INICIAL (a ser refatorada na Aula 1)\n");
+        System.out.println("Versão refatorada (Aula 1): encapsulamento e herança\n");
 
-        // Criação de um aluno. Como não há construtor, preenchemos campo a campo.
         Aluno a1 = new Aluno();
-        a1.nome = "Maria Silva";
-        a1.matricula = "2026001";
-        a1.media = 8.5;
-        a1.ativo = true;
+        a1.setNome("Maria Silva");
+        a1.setMatricula("2026001");
+        a1.setMedia(8.5);
+        a1.setAtivo(true);
 
-        // PROBLEMA 1: nada impede um estado inválido.
-        // A linha abaixo atribui uma média impossível, e o objeto aceita.
+        // Estado inválido agora é rejeitado pelo setter, que mantém o valor anterior.
         Aluno a2 = new Aluno();
-        a2.nome = "João Souza";
-        a2.matricula = "2026002";
-        a2.media = -5;      // média inválida: não deveria ser permitida
-        a2.ativo = true;
+        a2.setNome("João Souza");
+        a2.setMatricula("2026002");
+        a2.setMedia(-5);
+        a2.setAtivo(true);
 
-        // PROBLEMA 2: o estado interno pode ser alterado por qualquer código,
-        // sem nenhuma validação ou controle.
-        a1.media = 15;      // média maior que 10: também deveria ser impedida
+        a1.setMedia(15);
 
         imprimirAluno(a1);
         imprimirAluno(a2);
 
         Professor p1 = new Professor();
-        p1.nome = "Ana Pereira";
-        p1.siape = "SP12345";
-        p1.ativo = true;
-        System.out.println("Professor: " + p1.nome + " (SIAPE " + p1.siape + ")");
+        p1.setNome("Ana Pereira");
+        p1.setDisciplina("Técnicas de Programação II");
+        System.out.println("Professor: " + p1.getNome() + " (" + p1.getDisciplina() + ")");
 
-        System.out.println("\nObserve que o programa aceitou médias inválidas (-5 e 15).");
-        System.out.println("Sua tarefa na Aula 1 é refatorar este código para impedir isso.");
+        Turma turma = new Turma();
+        turma.setCodigo("DSM-2A");
+        turma.setDisciplina("Técnicas de Programação II");
+        turma.adicionarAluno(a1);
+        turma.adicionarAluno(a2);
+        System.out.println("Turma " + turma.getCodigo() + " com "
+                + turma.getAlunos().size() + " aluno(s).");
     }
 
     // Método utilitário para exibir os dados de um aluno.
     private static void imprimirAluno(Aluno aluno) {
-        System.out.println("Aluno: " + aluno.nome
-                + " | Matrícula: " + aluno.matricula
-                + " | Média: " + aluno.media
-                + " | Ativo: " + (aluno.ativo ? "sim" : "não"));
+        System.out.println("Aluno: " + aluno.getNome()
+                + " | Matrícula: " + aluno.getMatricula()
+                + " | Média: " + aluno.getMedia()
+                + " | Ativo: " + (aluno.isAtivo() ? "sim" : "não"));
     }
 }

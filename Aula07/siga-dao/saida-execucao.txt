@@ -1,0 +1,18 @@
+=== SIGA - Atividade de Persistência e DAO ===
+
+=== Relatório de Alunos ===
+2026001 - Maria Silva (média 8.5)
+2026002 - João Souza (média 6.0)
+
+Busca por matrícula 2026001:
+2026001 - Maria Silva (média 8.5)
+
+Regra de negócio funcionou: Média inválida: -1.0
+
+=== Trocando a implementação do DAO ===
+=== Relatório de Alunos ===
+2026004 - Ana Lima (média 9.0)
+2026005 - Carlos Souza (média 7.5)
+
+A mesma classe ServicoMatricula funcionou com duas implementações diferentes de AlunoDAO.
+A regra de negócio não conhece SQL nem a estrutura de armazenamento.

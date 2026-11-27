@@ -1,17 +1,12 @@
 package siga;
-/**
- * Sistema de Gestão Acadêmica Simplificado (SIGA)
- * Técnicas de Programação II - Fatec de Porto Ferreira
- *
- * ATENÇÃO: código INICIAL da disciplina.
- * Esta classe apresenta, propositalmente, problemas de orientação a objetos
- * que serão corrigidos na atividade prática da Aula 1.
- *
- * Problema principal: os atributos são PÚBLICOS, expondo o estado interno
- * do objeto e permitindo que qualquer código o coloque em um estado inválido
- * (por exemplo, uma média negativa ou maior que 10).
- */
 
+/**
+ * Aluno do SIGA: uma {@link Pessoa} com matrícula, média e situação (ativo ou não).
+ *
+ * <p>Os atributos são privados e os setters validam o valor: matrícula não pode ser
+ * vazia e a média deve estar entre 0 e 10 (inclusive). Um valor inválido <b>não lança
+ * exceção</b>: o setter escreve uma mensagem na saída padrão e mantém o valor anterior.</p>
+ */
 public class Aluno extends Pessoa {
 
     private String matricula;
@@ -50,5 +45,4 @@ public class Aluno extends Pessoa {
         this.ativo = ativo;
     }
 }
-    // Sem construtor: o objeto pode ser criado em estado incompleto/inconsistente.
 
