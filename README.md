@@ -112,8 +112,8 @@ Estas são as limitações reais do projeto, verificadas no código:
 
 O histórico de commits registra o trabalho aula a aula. O commit que alterou **código e documentação
 juntos** (Javadoc de contrato nos arquivos `.java`, correção do `Main` da `Aula01`, README, ADRs e
-diagramas) é o `PREENCHER_HASH`, que tocou **28 arquivos**
-(conferir com `git show --stat PREENCHER_HASH`).
+diagramas) é o `a48a414`, que tocou **28 arquivos**
+(conferir com `git show --stat a48a414`).
 
 ## 8. Declaração de uso de ferramentas
 
