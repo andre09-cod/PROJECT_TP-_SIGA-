@@ -1,56 +1,26 @@
-# SIGA — Sistema de Gestão Acadêmica Simplificado (código inicial)
+# SIGA — Aula 1: encapsulamento, herança e composição
 
 **Técnicas de Programação II (TP2)** · CST em Desenvolvimento de Software Multiplataforma · Fatec de Porto Ferreira
 
-Este é o **código inicial** do projeto incremental da disciplina. Ele contém, de forma **proposital**, problemas de orientação a objetos que você irá corrigir nas atividades práticas.
+Esta pasta parte do código inicial da disciplina e traz a refatoração pedida na Aula 1.
 
-## Estrutura do projeto
+## O que está implementado
 
-```
-siga-inicial/
-├── README.md
-└── src/
-    └── siga/
-        ├── Aluno.java       (atributos públicos — sem encapsulamento)
-        ├── Professor.java   (duplica atributos de Aluno — falta herança)
-        ├── Matricula.java   (condicionais crescentes — viola o OCP)
-        └── Main.java        (demonstra os problemas em execução)
-```
+- `Pessoa`: superclasse com `nome` privado e setter que rejeita nome vazio.
+- `Aluno` e `Professor` herdam de `Pessoa`. `Aluno` acrescenta matrícula, média (0 a 10) e situação (ativo); `Professor` acrescenta disciplina.
+- Os setters validam o valor: se for inválido, escrevem uma mensagem e mantêm o valor anterior (não lançam exceção).
+- `Turma` contém uma lista de `Aluno` (composição).
+- `Main` demonstra as médias inválidas (-5 e 15) sendo rejeitadas.
 
-## Como compilar e executar
+## O que continua como no código inicial
 
-Pré-requisito: JDK 17 ou superior instalado (`java -version` para verificar).
+`Matricula.java` ainda tem a cadeia de `if/else` por tipo de desconto (problema de OCP). Ela não foi refatorada nesta pasta; a solução aparece, em outra forma, nas pastas `Aula12` e `Aula13`.
 
-A partir da pasta do projeto:
+## Como executar
+
+JDK 17 ou superior, a partir desta pasta:
 
 ```bash
-# 1. Compilar (a saída vai para a pasta "bin")
-javac -d bin src/siga/*.java
-
-# 2. Executar
-java -cp bin siga.Main
+javac -encoding UTF-8 -d out src/siga/*.java
+java -cp out siga.Main
 ```
-
-## Problemas propositais deste código
-
-| Arquivo | Problema | Aula que corrige |
-|---|---|---|
-| `Aluno.java` | Atributos `public`; sem construtor; estado inválido é aceito | Aula 1 (encapsulamento) |
-| `Professor.java` | Repete `nome`/`ativo` de `Aluno` | Aula 1 (herança) |
-| `Matricula.java` | Bloco de condicionais que cresce a cada desconto | Aula 2 (SOLID / OCP) |
-
-## Sua tarefa (Aula 1)
-
-Consulte a ficha da atividade prática da Aula 1. Em resumo, você deverá:
-
-1. Analisar a classe `Aluno` e identificar a violação do encapsulamento.
-2. Refatorar `Aluno` para atributos privados com métodos acessores **validados** (a média só pode ficar entre 0 e 10).
-3. Criar a superclasse `Pessoa` e derivar `Aluno` e `Professor` por herança.
-4. Modelar a classe `Turma` contendo `Aluno` por composição.
-5. Desenhar o diagrama de classes do domínio.
-
-> As classes `Matricula` e o problema do cálculo de mensalidade serão retomados na **Aula 2**, ao estudarmos os princípios SOLID. Por ora, concentre-se na refatoração de `Aluno` e `Professor`.
-
-## Padrão de entrega
-
-Siga as regras da ficha de atividade prática: identificadores em português, código formatado, entrega no repositório Git com README e commits descritivos.
